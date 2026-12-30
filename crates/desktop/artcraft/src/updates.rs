@@ -12,7 +12,7 @@ use tauri_plugin_dialog::DialogExt;
 use crate::core::state::task_database::TaskDatabase;
 use crate::version::ARTCRAFT_VERSION;
 
-const APP: App = App { bundle_id_override: Some("ai.artcraft.app"), ..App::new("artcraft", "ArtCraft", "Create images and video", "storytold/artcraft") };
+const APP: App = App { bundle_id_override: Some("ai.sankasi.studio"), ..App::new("sankasi-studio", "Studio", "Create images and video", "Sankasi/sankasi-studio") };
 
 #[derive(Default)]
 pub struct Updates {

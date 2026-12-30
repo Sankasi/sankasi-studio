@@ -46,7 +46,8 @@ async fn generate_image_native(
 
   info!("generate_image_command called, request: {:?}", request);
 
-  let provider = request.provider.unwrap_or(GenerationProvider::Artcraft);
+  // BL10465: the ArtCraft cloud provider is disabled in the Sankasi build: default to a bring-your-own-key provider (fal).
+  let provider = request.provider.unwrap_or(GenerationProvider::Fal);
 
   let result = match provider {
     GenerationProvider::Artcraft => {

@@ -1,4 +1,4 @@
-<h1 align="center">ArtCraft</h1>
+<h1 align="center">Studio</h1>
 
 <p align="center">
   <a href="https://sonarcloud.io/project/overview?id=storytold_artcraft"><img alt="Scanned by SonarCloud" src="https://img.shields.io/badge/Scanned_by-SonarCloud-4b9fd5?style=flat-square&logo=sonarqubecloud&logoColor=white"></a>
@@ -7,28 +7,16 @@
 <p align="center"><strong>The IDE for artists.</strong></p>
 
 <!-- Main video: https://www.youtube.com/watch?v=kzvQMdg66Go
-     GitHub media issue: https://github.com/storytold/artcraft/issues/1951 -->
+     GitHub media issue: https://github.com/Sankasi/sankasi-studio/issues/1951 -->
 
 https://github.com/user-attachments/assets/7339bd09-3e0d-44a7-a024-af9de64e4c11
 
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=kzvQMdg66Go">Watch the two-minute ArtCraft demo on YouTube</a>
-</p>
-
-<p align="center">
-  <a href="https://discord.gg/artcraft"><img alt="Discord members online" src="https://img.shields.io/discord/1359579021108842617?style=for-the-badge&amp;label=Discord&amp;color=5865F2&amp;logo=discord&amp;logoColor=white"></a>
-  <a href="https://www.youtube.com/@OfficialArtCraftStudios"><img alt="YouTube" src="https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&amp;logo=youtube&amp;logoColor=white"></a>
-  <a href="https://x.com/get_artcraft"><img alt="X" src="https://img.shields.io/badge/X-181717?style=for-the-badge&amp;logo=x&amp;logoColor=white"></a>
-  <a href="https://www.linkedin.com/company/artcraft-ai"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge"></a>
-</p>
-
-<p align="center">
-  <a href="https://getartcraft.com/">Download ArtCraft</a> ·
-  <a href="https://github.com/storytold/artcraft/releases">GitHub releases</a> ·
+  <a href="https://github.com/Sankasi/sankasi-studio/releases">GitHub releases</a> ·
   <a href="./_docs/dev_setup.md">Build from source</a>
 </p>
 
-ArtCraft is the IDE for interactive AI image and video creation. Compose in 2D, stage scenes in 3D, and choose the models that fit your work. Turn prompting into *crafting* with visual tools for precise, repeatable results.
+Studio is the IDE for interactive AI image and video creation (by Sankasi). Compose in 2D, stage scenes in 3D, and choose the models that fit your work. Turn prompting into *crafting* with visual tools for precise, repeatable results.
 
 ## Show, Don't Tell: Advanced Crafting Features
 
@@ -61,11 +49,11 @@ Start with a prompt when you want to explore an idea quickly, then use the canva
 
 More previews are coming for image inpainting and image ingredients.
 
-## Models and Providers Supported within ArtCraft
+## Models and Providers Supported within Studio
 
 | Provider     | Models and workflows                                                                            |
 | ------------ | ----------------------------------------------------------------------------------------------- |
-| **ArtCraft** | Images, video, music and sound, 3D meshes, and worlds. See model highlights below.              |
+| **ArtCraft (disabled)** | The upstream ArtCraft cloud provider is disabled in this build; bring your own API keys (fal, Grok, Sora, Midjourney). |
 | Grok         | Grok Imagine and Grok Video.                                                                    |
 | Midjourney   | Midjourney image generation.                                                                    |
 | Sora         | Sora 1, Sora 2, and GPT Image 1.                                                                |
@@ -132,7 +120,7 @@ Additional provider integrations are planned for Kling, Google, Runway, and Luma
 ## Downloads
 
 - [Stable releases for Windows, macOS, and Linux](https://getartcraft.com/)
-- [Latest builds on GitHub](https://github.com/storytold/artcraft/releases) (including AppImage, DEB, RPM, Arch, and Flatpak packages)
+- [Latest builds on GitHub](https://github.com/Sankasi/sankasi-studio/releases) (including AppImage, DEB, RPM, Arch, and Flatpak packages)
 - [Linux packaging notes](./packaging/linux/README.md)
 - [Build from source](./_docs/dev_setup.md), including Linux
 
@@ -175,6 +163,6 @@ Explore the other public apps from the ArtCraft team. For downloads and release 
 
 ## License
 
-ArtCraft is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
+Studio is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
 Copyright (c) 2026 ArtCraft Team and the ArtCraft contributors. Required notices, including
 third-party material not covered by this license, are in [NOTICE](NOTICE).
