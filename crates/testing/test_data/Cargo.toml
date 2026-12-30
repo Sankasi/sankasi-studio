@@ -3,6 +3,7 @@ name = "test_data"
 edition = "2021"
 version = "0.0.1"
 publish = false
+license = "MIT OR Apache-2.0"
 
 [lib]
 # NB: Did not look for public-facing crate with same name.

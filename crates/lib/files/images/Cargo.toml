@@ -7,6 +7,7 @@ authors = [
     "Brandon Thomas <echelon@gmail.com>",
 ]
 publish = false
+license = "MIT OR Apache-2.0"
 
 [lib]
 # NB: Public "images" crate doesn't exist; "image" crate is the heavily used public library,

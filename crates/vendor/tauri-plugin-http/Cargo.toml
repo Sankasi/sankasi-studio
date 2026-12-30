@@ -3,6 +3,7 @@
 
 [package]
 name = "tauri-plugin-http"
+license = "MIT OR Apache-2.0"
 version = "2.4.3"
 description = "Access an HTTP client written in Rust."
 #edition = { workspace = true }
