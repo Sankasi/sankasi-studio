@@ -1,0 +1,23 @@
+name: Weekly rebase onto upstream
+
+# BL10465: keep the Sankasi Studio `main` branch rebased onto the
+# upstream storytold/artcraft `vendor` branch once a week. The
+# script fast-forwards vendor, rebases main, and pushes both; on a
+# conflict it fails the run and leaves the rebase for a human.
+on:
+  schedule:
+    - cron: "17 4 * * 1" # Mondays 04:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rebase:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Rebase main onto upstream
+        run: sh script/rebase-weekly.sh
