@@ -1138,9 +1138,12 @@ class Scene {
 
     return new Promise((resolve, reject) => {
       const mmdLoader = new MMDLoader();
+      // Sankasi: the upstream "Lumine Idle cycle.vmd" pose is third-party
+      // and unlicensed (see NOTICE), so MMD models load without an
+      // animation until a CC0 pose is bundled.
       mmdLoader.loadWithAnimation(
         media_url,
-        ["/resources/pose/Lumine Idle cycle.vmd"],
+        [],
         (mmd) => {
           this.helper.add(mmd.mesh, {
             animation: mmd.animation,
@@ -1195,15 +1198,10 @@ class Scene {
       if (this.directional_light) this.scene.add(this.directional_light);
       if (this.hemisphereLight) this.scene.add(this.hemisphereLight);
     } else if (this.skybox == "m_0") {
-      const texture = loader.load([
-        "/resources/skybox/night/Night_Moon_Burst_Cam_2_LeftX.webp",
-        "/resources/skybox/night/Night_Moon_Burst_Cam_3_Right-X.webp",
-        "/resources/skybox/night/Night_Moon_Burst_Cam_4_UpY.webp",
-        "/resources/skybox/night/Night_Moon_Burst_Cam_5_Down-Y.webp",
-        "/resources/skybox/night/Night_Moon_Burst_Cam_0_FrontZ.webp",
-        "/resources/skybox/night/Night_Moon_Burst_Cam_1_Back-Z.webp",
-      ]);
-      this.scene.background = texture;
+      // Sankasi: the upstream night skybox textures are third-party and
+      // unlicensed (see NOTICE), so the night option is a plain dark
+      // colour until a CC0 night skybox is bundled.
+      this.scene.background = new THREE.Color("#101418");
       if (this.ambientLight) this.scene.remove(this.ambientLight);
       if (this.directional_light) this.scene.add(this.directional_light);
       if (this.hemisphereLight) this.scene.add(this.hemisphereLight);
@@ -1219,15 +1217,10 @@ class Scene {
       if (this.directional_light) this.scene.remove(this.directional_light);
       if (this.hemisphereLight) this.scene.remove(this.hemisphereLight);
     } else if (this.skybox == "m_3") {
-      const texture = loader.load([
-        "/resources/skybox/gray/Sky_AllSky_Overcast4_Low_Cam_2_LeftX.webp",
-        "/resources/skybox/gray/Sky_AllSky_Overcast4_Low_Cam_3_Right-X.webp",
-        "/resources/skybox/gray/Sky_AllSky_Overcast4_Low_Cam_4_UpY.webp",
-        "/resources/skybox/gray/Sky_AllSky_Overcast4_Low_Cam_5_Down-Y.webp",
-        "/resources/skybox/gray/Sky_AllSky_Overcast4_Low_Cam_0_FrontZ.webp",
-        "/resources/skybox/gray/Sky_AllSky_Overcast4_Low_Cam_1_Back-Z.webp",
-      ]);
-      this.scene.background = texture;
+      // Sankasi: the upstream gray skybox textures are third-party and
+      // unlicensed (see NOTICE), so the gray option is a plain grey
+      // colour until a CC0 overcast skybox is bundled.
+      this.scene.background = new THREE.Color("#3a3f44");
       if (this.ambientLight) this.scene.remove(this.ambientLight);
       if (this.directional_light) this.scene.add(this.directional_light);
       if (this.hemisphereLight) this.scene.add(this.hemisphereLight);

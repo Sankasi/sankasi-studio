@@ -1,0 +1,24 @@
+Sankasi Studio
+==============
+
+This product is based on ArtCraft by the ArtCraft Team
+(https://github.com/storytold/artcraft), modified by Sankasi.
+
+The ArtCraft name, wordmark and logos are trademarks of the ArtCraft Team
+and are not used in this build. The upstream code is licensed under the
+MIT License or the Apache License, Version 2.0, at your option
+(LICENSE-MIT, LICENSE-APACHE); the upstream NOTICE text is kept in NOTICE.
+
+Files modified by Sankasi are marked with a "Sankasi:" comment at the
+change site (Apache-2.0 section 4).
+
+Unlicensed third-party assets listed in the upstream NOTICE (Nintendo
+sound effects, meme images, skybox/gray and skybox/night textures, the
+"Lumine Idle cycle.vmd" pose and Mixamo character renders) were removed
+in this build; the night and gray skybox options fall back to plain
+colours and MMD models load without an animation until CC0 replacements
+are bundled.
+
+The ArtCraft cloud provider and its accounts/credits are disabled in
+this build; generation uses bring-your-own API keys stored in the
+Sankasi keyring, never in the repository.
