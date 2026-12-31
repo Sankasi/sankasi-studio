@@ -80,7 +80,7 @@ impl Updates {
     let tasks_running = backend.idle().is_err();
     let self_updating = maybe_release.as_ref().is_some_and(|release| backend.can_replace() && backend.installation().is_some_and(|(install, platform)| release_fits_copy(release, &install, platform)));
     let info = update_info(maybe_release.as_ref(), self_updating, tasks_running);
-    *self.maybe_release.lock().map_err(|_| "The update state is unavailable. Restart ArtCraft and try again.")? = maybe_release;
+    *self.maybe_release.lock().map_err(|_| "The update state is unavailable. Restart Studio and try again.")? = maybe_release;
     Ok(info)
   }
 
@@ -93,7 +93,7 @@ impl Updates {
     let _installing = Installing(&self.installing);
     backend.idle()?;
     backend.stable_choice()?;
-    let release = self.maybe_release.lock().map_err(|_| "The update state is unavailable. Restart ArtCraft and try again.")?.clone().ok_or("Check for updates before installing one.")?;
+    let release = self.maybe_release.lock().map_err(|_| "The update state is unavailable. Restart Studio and try again.")?.clone().ok_or("Check for updates before installing one.")?;
     let (install, platform) = backend.installation().ok_or("This installation cannot update itself. Open Releases or use its package manager.")?;
     if !backend.can_replace() || !release_fits_copy(&release, &install, platform) {
       return Err("Use Releases or your package manager to update this installation.".into());
@@ -101,7 +101,7 @@ impl Updates {
     // Recheck tasks and launcher choices immediately before replacing any application files.
     let before_replace = || backend.idle().and_then(|()| backend.stable_choice());
     let restart = backend.prepare(&install, &release, platform, &before_replace)?;
-    *self.maybe_restart.lock().map_err(|_| "The restart state is unavailable. Restart ArtCraft manually.")? = Some(restart);
+    *self.maybe_restart.lock().map_err(|_| "The restart state is unavailable. Restart Studio manually.")? = Some(restart);
     // The helper starts in RunEvent::Exit, after Tauri accepts the normal exit request.
     backend.request_exit();
     Ok(())
@@ -148,14 +148,14 @@ pub fn show_previous_outcome(app: &AppHandle) {
     return;
   };
   if let Some(message) = outcome_message(self_update::take_outcome(&paths, ARTCRAFT_VERSION)) {
-    app.dialog().message(message).title("ArtCraft update").show(|_| {});
+    app.dialog().message(message).title("Studio update").show(|_| {});
   }
 }
 
 fn outcome_message(outcome: Option<self_update::Outcome>) -> Option<String> {
   match outcome? {
-    self_update::Outcome::Installed(version) => Some(format!("ArtCraft was updated to {version}.")),
-    self_update::Outcome::Failed(error) => Some(format!("The ArtCraft update failed: {error}")),
+    self_update::Outcome::Installed(version) => Some(format!("Studio was updated to {version}.")),
+    self_update::Outcome::Failed(error) => Some(format!("The Studio update failed: {error}")),
   }
 }
 
@@ -170,12 +170,12 @@ pub(crate) fn require_confirmation(confirmed: bool) -> Result<(), String> {
 fn stable_choice(pins: &Pins) -> Result<(), String> {
   match pins.choice(APP.id) {
     Choice::Stable => Ok(()),
-    _ => Err("ArtCraft Launcher manages this app's version. Change its version there.".into()),
+    _ => Err("Studio manages this app's version. Change its version there.".into()),
   }
 }
 
 fn ensure_idle(app: &AppHandle) -> Result<(), String> {
-  let db = app.try_state::<TaskDatabase>().ok_or("ArtCraft is still starting. Try checking again in a moment.")?;
+  let db = app.try_state::<TaskDatabase>().ok_or("Studio is still starting. Try checking again in a moment.")?;
   let tasks = tauri::async_runtime::block_on(list_tasks_for_frontend(db.get_connection())).map_err(|error| format!("Could not check running tasks: {error}"))?;
   no_active_tasks(tasks.tasks.iter().map(|task| task.status))
 }
@@ -301,7 +301,7 @@ mod tests {
     let mut pins = Pins::default();
     assert!(stable_choice(&pins).is_ok());
     pins.set(APP.id, &VersionTrack::Pinned("0.41.0".into()));
-    assert!(stable_choice(&pins).unwrap_err().contains("ArtCraft Launcher manages this app's version"));
+    assert!(stable_choice(&pins).unwrap_err().contains("Studio manages this app's version"));
     pins.set(APP.id, &VersionTrack::Nightly);
     assert!(stable_choice(&pins).is_err());
     pins.set(APP.id, &VersionTrack::Stable);
@@ -311,8 +311,8 @@ mod tests {
   #[test]
   fn a_previous_update_outcome_is_reported_once_with_its_version_or_error() {
     let installed = craft_update::parse_version("0.42.1").expect("version");
-    assert_eq!(outcome_message(Some(self_update::Outcome::Installed(installed))).as_deref(), Some("ArtCraft was updated to 0.42.1."));
-    assert_eq!(outcome_message(Some(self_update::Outcome::Failed("disk full".into()))).as_deref(), Some("The ArtCraft update failed: disk full"));
+    assert_eq!(outcome_message(Some(self_update::Outcome::Installed(installed))).as_deref(), Some("Studio was updated to 0.42.1."));
+    assert_eq!(outcome_message(Some(self_update::Outcome::Failed("disk full".into()))).as_deref(), Some("The Studio update failed: disk full"));
     assert_eq!(outcome_message(None), None);
   }
 
