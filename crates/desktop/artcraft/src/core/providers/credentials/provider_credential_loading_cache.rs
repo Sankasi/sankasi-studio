@@ -14,6 +14,28 @@ use crate::core::providers::credentials::provider_credential_type::ProviderCrede
 use crate::core::state::data_dir::app_data_root::AppDataRoot;
 use crate::core::state::data_dir::trait_data_subdir::DataSubdir;
 
+/// BL10465: API keys live in the Sankasi keyring (GNOME Keyring / Secret Service)
+/// when it answers; the plain file stays as the fallback for a headless run.
+fn keyring_entry(key: ProviderCredentialKey) -> Option<keyring::Entry> {
+  keyring::Entry::new("sankasi-studio", key.get_filename()).ok()
+}
+
+fn keyring_get(key: ProviderCredentialKey) -> Option<String> {
+  keyring_entry(key).and_then(|e| e.get_password().ok())
+}
+
+fn keyring_set(key: ProviderCredentialKey, value: &str) {
+  if let Some(entry) = keyring_entry(key) {
+    let _ = entry.set_password(value);
+  }
+}
+
+fn keyring_delete(key: ProviderCredentialKey) {
+  if let Some(entry) = keyring_entry(key) {
+    let _ = entry.delete_credential();
+  }
+}
+
 struct CacheEntry {
   payload: ProviderCredentialPayload,
   loaded_at: Instant,
@@ -59,7 +81,17 @@ impl ProviderCredentialLoadingCache {
       }
     }
 
-    // Cache miss or expired — load from disk.
+    // Cache miss or expired — the keyring first for API keys (BL10465), then disk.
+    if key.get_type() == ProviderCredentialType::ApiKey {
+      if let Some(secret) = keyring_get(key) {
+        let payload = ProviderCredentialPayload::ApiKey(ApiKeyData::from_str(&secret));
+        if let Ok(mut cache) = self.inner.write() {
+          cache.insert(key, CacheEntry { payload: payload.clone(), loaded_at: Instant::now() });
+        }
+        return Ok(Some(payload));
+      }
+    }
+
     let file_path = self.app_data_root.credentials_dir().path().join(key.get_filename());
 
     if !file_path.exists() {
@@ -106,6 +138,7 @@ impl ProviderCredentialLoadingCache {
 
     match (&payload, key.get_type()) {
       (ProviderCredentialPayload::ApiKey(data), ProviderCredentialType::ApiKey) => {
+        keyring_set(key, data.as_str());
         data.save_to_file(&file_path)
           .map_err(ProviderCredentialLoadingCacheError::ApiKeyError)?;
       }
@@ -141,6 +174,9 @@ impl ProviderCredentialLoadingCache {
   }
   
   pub fn delete_credentials(&self, key: ProviderCredentialKey) -> Result<(), ProviderCredentialLoadingCacheError> {
+    if key.get_type() == ProviderCredentialType::ApiKey {
+      keyring_delete(key);
+    }
     let file_path = self.app_data_root.credentials_dir().path().join(key.get_filename());
     
     if file_path.exists() {
